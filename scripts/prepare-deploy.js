@@ -13,7 +13,9 @@ function rmrf(target) {
 }
 
 function copyDir(from, to) {
-  if (!fs.existsSync(from)) return 0;
+  // Folder opsional (mis. public/uploads tidak ikut di Git) tidak boleh
+  // menggagalkan build — cukup dilewati.
+  if (!from || !fs.existsSync(from)) return 0;
   fs.mkdirSync(to, { recursive: true });
   let count = 0;
   for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
@@ -53,7 +55,9 @@ const optimized = path.join(ROOT, 'build', 'uploads');
 const originalUploads = path.join(ROOT, 'public', 'uploads');
 const uploadsSource = fs.existsSync(optimized) ? optimized : originalUploads;
 const uploaded = copyDir(uploadsSource, path.join(OUT_PUBLIC, 'uploads'));
-console.log('uploads: ' + uploaded + ' berkas (dari ' + path.relative(ROOT, uploadsSource) + ')');
+// Folder uploads selalu dibuat agar rute /uploads/ tidak error saat folder kosong.
+fs.mkdirSync(path.join(OUT_PUBLIC, 'uploads'), { recursive: true });
+console.log('uploads: ' + uploaded + ' berkas (' + (fs.existsSync(uploadsSource) ? path.relative(ROOT, uploadsSource) : 'folder tidak ada, dilewati') + ')');
 
 // Sinkronkan gambar hasil unggahan panel admin ke build/uploads bila ada.
 const adminUploads = path.join(ROOT, 'public', 'uploads');
@@ -80,6 +84,7 @@ if (fs.existsSync(optimizedDir) && fs.existsSync(adminUploads)) {
 // Manifest gambar: dipakai fungsi serverless untuk mengetahui gambar mana yang ada.
 const manifest = [];
 function collectUploads(baseDir, prefix) {
+  if (!baseDir || !fs.existsSync(baseDir)) return;
   for (const entry of fs.readdirSync(baseDir, { withFileTypes: true })) {
     const full = path.join(baseDir, entry.name);
     const rel = prefix ? prefix + '/' + entry.name : entry.name;
@@ -92,6 +97,7 @@ import { readImageSize } from '../lib/images.js';
 
 const sizes = {};
 function collectSizes(baseDir, prefix) {
+  if (!baseDir || !fs.existsSync(baseDir)) return;
   for (const entry of fs.readdirSync(baseDir, { withFileTypes: true })) {
     const full = path.join(baseDir, entry.name);
     const rel = prefix ? prefix + '/' + entry.name : entry.name;

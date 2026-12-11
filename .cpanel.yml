@@ -1,0 +1,32 @@
+---
+# Konfigurasi deploy untuk cPanel → Git Version Control → "Deploy HEAD Commit".
+#
+# ALUR: cPanel menarik repo ke ~/repositories/<app>, menjalankan tugas di bawah,
+# lalu menyalin hasilnya ke folder aplikasi Anda.
+#
+# $DEPLOYPATH diisi otomatis oleh cPanel dari kolom "Deployment Directory"
+# (mis. /home/NAMA-AKUN/gemedianews). Bila panel tidak mengisinya, berkas
+# disalin ke ./dist-deploy di dalam repo — tidak merusak apa pun.
+deployment:
+  tasks:
+    # Folder tujuan + subfolder yang ditulis saat runtime
+    - export DEPLOYPATH="${DEPLOYPATH:-$PWD/dist-deploy}"
+
+    - /bin/mkdir -p "$DEPLOYPATH/public/uploads" "$DEPLOYPATH/data" "$DEPLOYPATH/tmp"
+
+    # Kode aplikasi. public/uploads TIDAK ikut Git (546 MB) — unggah gambar terpisah
+    # lewat File Manager (ge-media-images-1of3..3of3.zip).
+    - /bin/cp -f app.js server.js host.js web.config package.json package-lock.json README.md "$DEPLOYPATH"
+    - /bin/cp -R -f lib scripts deploy "$DEPLOYPATH"
+    - /bin/cp -R -f public/css public/js public/img "$DEPLOYPATH/public"
+    - /bin/cp -f public/favicon.ico "$DEPLOYPATH/public"
+
+    # Database hanya disalin bila di hosting belum ada, supaya artikel yang dibuat
+    # lewat panel admin tidak tertimpa setiap kali deploy.
+    - if [ ! -f "$DEPLOYPATH/data/gemedianews.db" ]; then /bin/cp -f data/gemedianews.db "$DEPLOYPATH/data/"; fi
+
+    # Izin tulis (diabaikan bila tidak diizinkan)
+    - /bin/chmod -R u+rwX,g+rwX "$DEPLOYPATH/data" "$DEPLOYPATH/public/uploads" "$DEPLOYPATH/tmp" || true
+
+    # Passenger memuat ulang aplikasi bila berkas ini diperbarui
+    - /bin/touch "$DEPLOYPATH/tmp/restart.txt"

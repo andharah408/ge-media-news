@@ -25,12 +25,28 @@ dan yang muncul adalah **502 Bad Gateway**.
 `host.js` + `web.config`. Di sana `PORT` berupa named pipe, bukan port TCP, jadi
 `server.js` tidak dipakai langsung. Lihat [`deploy/SMARTERASP.md`](deploy/SMARTERASP.md).
 
+## Build (`npm run build`)
+
+Panel hosting seperti **cPanel → Git Version Control**, Hostinger, atau Plesk
+menjalankan `npm install` lalu `npm run build` sebelum deploy. Perintah itu sekarang
+ada dan sengaja ringan — tidak mengompilasi apa pun, hanya memeriksa:
+
+- versi Node (harus 22.5+),
+- berkas wajib (`app.js`, `host.js`, `web.config`, `lib/`, `public/`),
+- database `data/gemedianews.db` benar-benar berisi artikel,
+- folder `data`, `public/uploads`, `tmp` bisa dibuat.
+
+Keluarannya diawali baris **`BUILD GE MEDIA NEWS`**, sehingga log deploy langsung
+menunjukkan bagian mana yang bermasalah. Secara bawaan build tetap selesai walau ada
+masalah (agar berkas tetap tersalin); set `BUILD_STRICT=1` bila ingin build gagal keras.
+
 Variabel lingkungan yang didukung:
 
 | Variabel | Arti | Bawaan |
 | --- | --- | --- |
 | `PORT` | Port HTTP | `3000` |
 | `HOST` | Alamat bind | `0.0.0.0` |
+| `BUILD_STRICT` | `1` = build gagal keras bila ada masalah | (kosong) |
 | `ADMIN_USER` | Username admin saat database pertama kali dibuat | `admin` |
 | `ADMIN_PASSWORD` | Password admin saat database pertama kali dibuat | `admin123` |
 

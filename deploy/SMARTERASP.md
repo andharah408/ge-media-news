@@ -80,6 +80,21 @@ Bila panel meminta **Startup File**, isi `host.js`. Kalau hanya menerima `server
 tetap jalan: `server.js` juga membaca `PORT` dari iisnode (berupa named pipe),
 hanya `web.config` perlu diubah `path` dan `url` dari `host.js` menjadi `server.js`.
 
+### Kalau deploy gagal: “The build failed…”
+
+Itu pesan dari panel hosting, bukan dari aplikasi. Penyebabnya langkah
+`npm install` atau `npm run build` keluar dengan kode error.
+
+1. **Node versi di panel harus 22.5+.** Node 18/20 tidak punya `node:sqlite`.
+2. **Build Command** (bila ada kolomnya) → `npm run build`.
+3. **Startup File** → `host.js`.
+4. Buka log deploy dan cari baris **`BUILD GE MEDIA NEWS`** — di situ tertera
+   bagian mana yang `GAGAL` (versi Node, berkas hilang, database tidak terbaca).
+
+SmarterASP biasanya tidak memakai build step; cukup unggah zip dan ekstrak seperti
+langkah 2. Kalau panel Anda berbasis **cPanel Git Version Control**, lihat
+[`HOSTING-SHARED.md`](HOSTING-SHARED.md) bagian “Kalau deploy gagal”.
+
 ---
 
 ## 5. Uji

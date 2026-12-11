@@ -9,6 +9,7 @@
   },
   "scripts": {
     "start": "node --no-warnings server.js",
+    "build": "node --no-warnings scripts/build.mjs",
     "dev": "node --no-warnings --watch server.js",
     "import": "node --no-warnings scripts/import.js",
     "import:images": "node --no-warnings scripts/import-images.js",
@@ -18,7 +19,8 @@
     "check:share": "node --no-warnings scripts/check-share.mjs",
     "check:hosting": "node --no-warnings scripts/check-hosting.mjs"
   },
-  "dependencies": {
+  "dependencies": {},
+  "optionalDependencies": {
     "@vercel/blob": "^2.9.0"
   }
 }

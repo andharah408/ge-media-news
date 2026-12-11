@@ -104,9 +104,31 @@ Setelah dibuat, cPanel menampilkan daftar variabel lingkungan aplikasi. Tambahka
 > berisi database dengan akun `admin` / `admin123`, **segera ganti kata sandinya**
 > setelah bisa masuk (lihat langkah 5).
 
-**NPM Install tidak perlu dijalankan** — aplikasi tidak punya dependensi runtime.
-Kalau cPanel memaksa tombol itu, boleh diklik, hasilnya hanya membuat `node_modules`
-kosong.
+**NPM Install boleh dijalankan** — aplikasi hanya punya satu dependensi opsional
+(`@vercel/blob`, dipakai bila memakai Vercel Blob; di hosting biasa tidak dipakai).
+Kalau panel menjalankan `npm install`/`npm ci` otomatis, biarkan saja.
+
+**Kalau panel punya kolom “Build Command”, isi `npm run build`.** Perintah itu sudah
+ada di `package.json` dan sengaja ringan (tidak mengompilasi apa pun) — ia hanya
+memeriksa berkas wajib, database, dan izin folder, lalu melaporkan hasilnya di log.
+
+### Kalau deploy gagal dengan “The build failed. Check your build command and dependencies, then retry.”
+
+Pesan itu berasal dari **panel hosting**, bukan dari aplikasi — artinya langkah
+`npm install` atau `npm run build` keluar dengan kode error. Urutan pemeriksaan:
+
+1. **Node versi di panel** → harus **22.5+**. Node 18/20 tidak punya `node:sqlite`,
+   sehingga build/runtime gagal. Ini penyebab paling sering.
+2. **Kolom Build Command** → isi **`npm run build`** (jangan `node scripts/prepare-deploy.js`;
+   skrip itu khusus Vercel).
+3. **Kolom Start Command / Startup File** → `server.js` (Linux/cPanel) atau
+   `host.js` (Windows/IIS).
+4. **Ulangi deploy.** Kalau masih gagal, buka log di
+   `~/.cpanel/logs/*-deploy-NAMA-APP.log` (atau menu **Deploy Log** di panel) dan
+   cari baris **`BUILD GE MEDIA NEWS`** — di situ tertulis bagian mana yang `GAGAL`.
+
+Untuk memaksa build gagal keras (supaya panel tidak meneruskan deploy aplikasi yang
+belum siap), tambahkan variabel lingkungan `BUILD_STRICT=1`.
 
 ## Langkah 4 — Restart dan uji
 
