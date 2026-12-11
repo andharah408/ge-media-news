@@ -1,0 +1,23 @@
+{
+  "name": "gemedianews",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portal berita GE Media News - aplikasi Node.js tanpa dependency eksternal",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "dev": "node --no-warnings --watch server.js",
+    "import": "node --no-warnings scripts/import.js",
+    "import:images": "node --no-warnings scripts/import-images.js",
+    "seed:pages": "node --no-warnings scripts/seed-pages.js",
+    "reset": "node --no-warnings scripts/reset-db.mjs",
+    "passwd": "node --no-warnings scripts/set-password.mjs",
+    "check:share": "node --no-warnings scripts/check-share.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
+}

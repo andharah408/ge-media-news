@@ -1,0 +1,41 @@
+# Dependensi (pasang ulang dengan: npm install)
+node_modules/
+
+# Hasil build & artefak deploy (dibuat ulang oleh scripts/prepare-deploy.js)
+dist/
+build/
+
+# Kredensial / konfigurasi lokal
+.vercel
+.env
+.env.*
+
+# Berkas sementara
+tmp/
+*.log
+
+# Sistem operasi
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Data & media ----
+# Database ikut disimpan (berisi 2.881 artikel). Berkas pendamping WAL/SHM
+# dan cadangan lama tidak perlu masuk Git.
+data/*.db-shm
+data/*.db-wal
+data/*.db.bak-*
+data/*.log
+
+# Gambar berita 546 MB: simpan di hosting / object storage, bukan di Git.
+public/uploads/
+
+# Paket zip gambar (47 MB × 3) — terlalu besar untuk Git.
+deploy/ge-media-images-*.zip
+deploy/*.zip
+
+# Screenshot referensi desain (22 MB)
+ref/
+
+# Unggahan sementara
+api/tmp/

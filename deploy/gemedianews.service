@@ -1,0 +1,27 @@
+[Unit]
+Description=GE Media News (Node.js)
+Documentation=file:///var/www/gemedianews/deploy/README.md
+After=network.target
+
+[Service]
+Type=simple
+User=gemedianews
+Group=www-data
+WorkingDirectory=/var/www/gemedianews
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=HOST=127.0.0.1
+ExecStart=/usr/bin/node --no-warnings server.js
+Restart=always
+RestartSec=3
+TimeoutStopSec=20
+KillSignal=SIGINT
+
+# Pengamanan dasar
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/var/www/gemedianews/data /var/www/gemedianews/public/uploads
+
+[Install]
+WantedBy=multi-user.target

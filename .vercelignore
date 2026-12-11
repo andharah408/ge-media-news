@@ -1,0 +1,15 @@
+# Yang tidak perlu diunggah ke Vercel.
+# Gambar mentah tidak diunggah; versi teroptimasi di build/uploads yang dipakai saat build.
+public/uploads
+ref
+assets
+tmp
+dist
+.vercel
+
+# Berkas besar yang tidak dibutuhkan runtime
+data/gemedianews.db.bak-*
+data/*.log
+data/server.*.log# Rahasia lokal tidak boleh ikut terunggah
+.env.local
+node_modules
