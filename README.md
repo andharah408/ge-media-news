@@ -21,6 +21,10 @@ Buka <http://127.0.0.1:3000>.
 Railway, Render). Bila diisi `127.0.0.1`, proxy di luar mesin tidak bisa terhubung
 dan yang muncul adalah **502 Bad Gateway**.
 
+**Windows / IIS (SmarterASP.NET):** aplikasi dijalankan **iisnode** lewat
+`host.js` + `web.config`. Di sana `PORT` berupa named pipe, bukan port TCP, jadi
+`server.js` tidak dipakai langsung. Lihat [`deploy/SMARTERASP.md`](deploy/SMARTERASP.md).
+
 Variabel lingkungan yang didukung:
 
 | Variabel | Arti | Bawaan |

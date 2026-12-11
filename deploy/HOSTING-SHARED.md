@@ -1,5 +1,9 @@
 # Memasang di shared hosting (cPanel / file manager)
 
+> **Memakai SmarterASP.NET (Windows/IIS)?** Ikuti panduan khusus
+> [`SMARTERASP.md`](SMARTERASP.md) — di sana Node dijalankan lewat **iisnode**
+> dan butuh `web.config` serta entry point `host.js`.
+
 Panduan ini untuk hosting **shared / cPanel** yang menyediakan **Node.js**, bukan VPS.
 Tidak perlu root, tidak perlu SSH (tapi kalau ada Terminal akan lebih mudah).
 
@@ -23,7 +27,7 @@ Semua ada di folder `deploy/`:
 
 | Berkas | Isi | Ukuran |
 | --- | --- | --- |
-| `ge-media-app.zip` | kode aplikasi + database 2.880 artikel + CSS/JS/logo + panduan | ±3 MB |
+| `ge-media-app.zip` | kode aplikasi + `web.config` + `host.js` (IIS) + database 2.881 artikel + CSS/JS/logo + panduan | ±3 MB |
 | `ge-media-images-1of3.zip` | gambar artikel (bagian 1) | ±48 MB |
 | `ge-media-images-2of3.zip` | gambar artikel (bagian 2) | ±48 MB |
 | `ge-media-images-3of3.zip` | gambar artikel (bagian 3) | ±48 MB |

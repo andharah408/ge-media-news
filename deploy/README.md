@@ -3,6 +3,9 @@
 > Memakai **shared hosting / cPanel** dengan Node.js (bukan VPS)? Ikuti
 > [`HOSTING-SHARED.md`](HOSTING-SHARED.md) — di sana ada zip siap unggah lewat
 > File Manager.
+>
+> Memakai **SmarterASP.NET** (Windows/IIS)? Ikuti [`SMARTERASP.md`](SMARTERASP.md)
+> — butuh `web.config` dan entry point `host.js` (iisnode).
 
 # Memasang GE Media News ke hosting
 

@@ -115,11 +115,27 @@ async function startApp() {
 
   // Tutup dengan rapi supaya port cepat bebas saat restart (mencegah
   // EADDRINUSE setelah deploy ulang, yang juga berujung 502).
-  for (const signal of ['SIGINT', 'SIGTERM']) {
+  // iisnode di SmarterASP mengirim SIGINT/SIGTERM setiap kali proses didaur ulang.
+  // Bila koneksi keep-alive dibiarkan terbuka, server.close() menunggu selamanya:
+  // proses lama menahan port/pipe dan proxy IIS melaporkan 502. Karena itu semua
+  // koneksi dipaksa berakhir setelah tenggang singkat.
+  let stopping = false;
+  for (const signal of ['SIGINT', 'SIGTERM', 'SIGQUIT']) {
     process.on(signal, () => {
+      if (stopping) return;
+      stopping = true;
       console.log('Menerima ' + signal + ', menutup server...');
+
+      const force = setTimeout(() => process.exit(0), 3000);
+      force.unref();
+
       server.close(() => process.exit(0));
-      setTimeout(() => process.exit(0), 5000).unref();
+      // Akhiri koneksi yang masih menggantung (keep-alive) agar close() selesai.
+      if (typeof server.closeAllConnections === 'function') {
+        server.closeAllConnections();
+      } else if (typeof server.closeIdleConnections === 'function') {
+        server.closeIdleConnections();
+      }
     });
   }
 }
