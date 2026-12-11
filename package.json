@@ -15,7 +15,8 @@
     "seed:pages": "node --no-warnings scripts/seed-pages.js",
     "reset": "node --no-warnings scripts/reset-db.mjs",
     "passwd": "node --no-warnings scripts/set-password.mjs",
-    "check:share": "node --no-warnings scripts/check-share.mjs"
+    "check:share": "node --no-warnings scripts/check-share.mjs",
+    "check:hosting": "node --no-warnings scripts/check-hosting.mjs"
   },
   "dependencies": {
     "@vercel/blob": "^2.9.0"

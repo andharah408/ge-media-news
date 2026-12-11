@@ -76,13 +76,15 @@ sudo chmod -R g+w /var/www/gemedianews/data /var/www/gemedianews/public/uploads
 ## 4. Uji jalan manual
 
 ```bash
-sudo -u gemedianews env PORT=3000 HOST=127.0.0.1 \
+sudo -u gemedianews env PORT=3000 HOST=0.0.0.0 \
   ADMIN_USER=admin ADMIN_PASSWORD='SandiKuat123' \
   node --no-warnings server.js
 ```
 
-Buka `http://IP-SERVER:3000`. `ADMIN_PASSWORD` hanya dipakai saat tabel `users` masih
-kosong. Setelah jalan, hentikan dengan `Ctrl+C`.
+Buka `http://IP-SERVER:3000`. `HOST` sengaja `0.0.0.0` agar bisa dijangkau dari
+luar; dengan `127.0.0.1` proxy/hosting akan melaporkan 502.
+`ADMIN_PASSWORD` hanya dipakai saat tabel `users` masih kosong.
+Setelah jalan, hentikan dengan `Ctrl+C`.
 
 > Lupa kata sandi? Dari server:
 > `sudo -u gemedianews npm run passwd -- admin SandiBaru123`
@@ -159,8 +161,9 @@ seminggu sekali.
 PaaS mengganti filesystem setiap deploy, jadi DB dan gambar harus di **volume persisten**:
 
 1. Tambahkan volume, misalnya dipasang di `/data`.
-2. Variabel lingkungan: `GE_DB=/data/gemedianews.db`, `PORT` sesuai platform,
-   `HOST=0.0.0.0`.
+2. Variabel lingkungan: `GE_DB=/data/gemedianews.db`, `PORT` sesuai platform.
+   `HOST` bawaan sekarang `0.0.0.0` — jangan diisi `127.0.0.1` di container,
+   karena proxy di luar container tidak akan bisa terhubung (502 Bad Gateway).
 3. Salin `gemedianews.db` ke `/data/` sekali (lewat shell platform).
 4. Arahkan folder unggahan ke volume:
    ```bash

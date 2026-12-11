@@ -17,12 +17,16 @@ npm start
 
 Buka <http://127.0.0.1:3000>.
 
+`HOST` bawaan `0.0.0.0` supaya bisa dijangkau dari luar (Docker, cPanel/Passenger,
+Railway, Render). Bila diisi `127.0.0.1`, proxy di luar mesin tidak bisa terhubung
+dan yang muncul adalah **502 Bad Gateway**.
+
 Variabel lingkungan yang didukung:
 
 | Variabel | Arti | Bawaan |
 | --- | --- | --- |
 | `PORT` | Port HTTP | `3000` |
-| `HOST` | Alamat bind | `127.0.0.1` |
+| `HOST` | Alamat bind | `0.0.0.0` |
 | `ADMIN_USER` | Username admin saat database pertama kali dibuat | `admin` |
 | `ADMIN_PASSWORD` | Password admin saat database pertama kali dibuat | `admin123` |
 

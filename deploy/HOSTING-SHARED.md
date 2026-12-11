@@ -115,13 +115,35 @@ kosong.
    Keluarannya menyebut versi Node, ketersediaan `node:sqlite`, jumlah artikel,
    dan izin tulis folder. Semua harus `OK`.
 
-Kalau halaman error 503/500:
+### Kalau muncul **502 Bad Gateway**
 
-- Buka `stderr.log` / `passenger.log` di folder aplikasi (cPanel menaruhnya di sana),
-  atau cek **Errors** di panel.
-- `Error: Cannot find module 'node:sqlite'` → versi Node masih di bawah 22.5,
-  minta support menaikkannya.
+502 berarti proxy hosting **tidak berhasil menghubungi aplikasi Node** — bukan
+kesalahan kode halaman. Urutan pemeriksaan:
+
+1. **Jalankan diagnosa** (cPanel → Terminal):
+   ```bash
+   cd ~/gemedianews && node scripts/check-hosting.mjs
+   ```
+   Setiap baris `GAGAL` adalah penyebabnya. Paling sering:
+   - **Versi Node di bawah 22.5** → cPanel: **Setup Node.js App** →
+     **Node.js version** → pilih **22** atau lebih baru → **Save** → **Restart**.
+     Node lama tidak punya modul `node:sqlite`, jadi proses langsung mati.
+   - **`HOST` diisi `127.0.0.1`** padahal aplikasi dijalankan di container →
+     aplikasi tidak bisa dijangkau proxy. **Hapus env `HOST`** (versi terbaru
+     otomatis memakai `0.0.0.0`).
+   - **`PORT` tidak cocok** → samakan dengan port yang diminta panel hosting.
+2. **Setelah naik versi Node / ubah env → klik Restart.** Perubahan env tidak
+   berlaku tanpa restart.
+3. **Lihat log**: `stderr.log`, `passenger.log`, atau **Errors** di cPanel.
+   Aplikasi sekarang mencetak ringkasan saat start (PID, folder, PORT, HOST,
+   platform) — bila baris itu tidak muncul, aplikasi memang belum/tidak jalan.
+
+### Kalau halaman error 500/503
+
+- `Error: Cannot find module 'node:sqlite'` → versi Node masih di bawah 22.5.
 - `SQLITE_CANTOPEN` / `readonly database` → izin folder `data` belum benar (langkah 2).
+- Aplikasi kini menampilkan halaman penjelas (bukan layar putih) bila Node terlalu
+  lama atau database tidak terbaca.
 
 ## Langkah 5 — Setelah situs hidup
 

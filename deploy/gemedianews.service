@@ -10,7 +10,8 @@ Group=www-data
 WorkingDirectory=/var/www/gemedianews
 Environment=NODE_ENV=production
 Environment=PORT=3000
-Environment=HOST=127.0.0.1
+# Dengarkan di semua antarmuka; 127.0.0.1 hanya bisa dijangkau mesin ini.
+Environment=HOST=0.0.0.0
 ExecStart=/usr/bin/node --no-warnings server.js
 Restart=always
 RestartSec=3
