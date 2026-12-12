@@ -39,3 +39,11 @@ ref/
 
 # Unggahan sementara
 api/tmp/
+
+# ---- PHP ----
+php/config.php
+php/setup.lock
+php/uploads/
+php/err.log
+php/probe.txt
+php/probe.php

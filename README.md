@@ -97,8 +97,22 @@ Ubah kata sandi admin dari terminal bila perlu:
 npm run passwd -- admin SandiBaru123
 ```
 
-> Hosting bersama (cPanel) tidak bisa dipakai karena aplikasi butuh Node.js 22 dan
-> filesystem yang bisa ditulis. Vercel hanya untuk demo (database tidak persisten).
+> Hosting bersama (cPanel) tidak bisa dipakai oleh **versi Node.js** ini karena butuh
+> Node 22 dan proses yang menyala terus. Untuk cPanel / shared hosting, pakai
+> **versi PHP + MySQL** di folder [`php/`](php/) — lihat [`deploy/PHP-MYSQL-HOSTING.md`](deploy/PHP-MYSQL-HOSTING.md).
+
+## Versi PHP + MySQL (untuk cPanel / shared hosting)
+
+Port lengkap aplikasi ke PHP 8 + MySQL/MariaDB ada di folder [`php/`](php/):
+
+- Sama fitur: beranda, kategori, artikel, pencarian, halaman statis, RSS, sitemap,
+  tag `og:image` lengkap, panel admin (3 peran), unggah gambar.
+- **Tanpa Node, tanpa container, tanpa proses yang menyala terus** — berkas tersimpan
+  permanen di disk, artikel & kata sandi bertahan saat deploy ulang.
+- Pasang lewat `setup.php` (buat tabel + admin + impor 2.881 artikel), periksa dengan
+  `cek.php`, unggah `deploy/ge-media-php-app.zip` lewat File Manager.
+
+Panduan: [`deploy/PHP-MYSQL-HOSTING.md`](deploy/PHP-MYSQL-HOSTING.md).
 
 ## Panel admin
 

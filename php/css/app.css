@@ -1,0 +1,564 @@
+:root {
+  --brand: #145d9e;
+  --accent: #fe8917;
+  --hover: #e54e2c;
+  --ink: #323233;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #eee;
+  color: var(--ink);
+  font-family: 'Open Sans', 'Helvetica', Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: #000;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover,
+a:focus {
+  color: var(--hover);
+}
+
+h1, h2, h3, h4, h5, h6,
+.menu, .rp-title, .gmr-metacontent, .gmr-metacontent-single {
+  font-family: 'Quicksand', 'Helvetica', Arial, sans-serif;
+  margin: 0;
+}
+
+h1 { font-size: 30px; }
+h2 { font-size: 26px; }
+h3 { font-size: 24px; }
+
+.clearfix::before, .clearfix::after { content: ' '; display: table; }
+.clearfix::after { clear: both; }
+
+.container {
+  margin-right: auto;
+  margin-left: auto;
+  padding-left: 15px;
+  padding-right: 15px;
+  max-width: 1110px;
+}
+
+.row {
+  margin-left: -7.5px;
+  margin-right: -7.5px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.pull-left { float: left; }
+.pull-right { float: right; }
+
+/* ---------------- slider besar & mini (tanpa Owl/Tiny) ---------------- */
+
+.gmr-big-carousel {
+  position: relative;
+}
+
+.gmr-big-carousel > .item.gmr-slider-content {
+  width: 100%;
+}
+
+.gmr-big-carousel > .item.is-active {
+  display: block;
+}
+
+.gmr-element-carousel .gmr-owl-carousel,
+.gmr-class-widgetslider {
+  display: flex;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.gmr-element-carousel .gmr-owl-carousel > .item.gmr-slider-content,
+.gmr-class-widgetslider > .item.gmr-slider-content {
+  display: block !important;
+  flex: 0 0 33.3333%;
+  max-width: 33.3333%;
+}
+
+.gmr-element-carousel .gmr-owl-carousel .gmr-slide-title,
+.gmr-class-widgetslider .gmr-slide-title {
+  font-size: 13px;
+}
+
+.tns-nav {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  text-align: center;
+  z-index: 9;
+}
+
+.tns-nav button {
+  width: 22px;
+  height: 6px;
+  margin: 0 3px;
+  padding: 0;
+  border: 0;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+}
+
+.tns-nav button.tns-nav-active {
+  background: #fff;
+}
+
+/* ---------------- tampilan artikel (gaya AMP, kolom sempit) ---------------- */
+
+.amp-view {
+  background: #fff;
+}
+
+.amp-view #content .container {
+  max-width: 640px;
+}
+
+.amp-view .row > .col-md-content,
+.amp-view .col-md-sgl-c-no-r {
+  width: 100% !important;
+  flex: 0 0 auto;
+}
+
+.amp-view .site-main-single {
+  padding-bottom: 15px;
+}
+
+.amp-view .single-head-wrap {
+  padding: 15px 15px 0;
+  font-size: 12px;
+  color: #888;
+}
+
+.amp-view .breadcrumbs .separator {
+  margin: 0 5px;
+  color: #bbb;
+}
+
+.amp-view .entry-header h1.entry-title {
+  font-size: 32px;
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.amp-view .gmr-aftertitle-wrap {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.amp-view .gmr-metacontent-single {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #999;
+  text-transform: capitalize;
+}
+
+.amp-view .gmr-metacontent-single .posted-on + .posted-on {
+  margin-left: 8px;
+}
+
+.amp-view .gmr-socialicon-share,
+.amp-view .single-social-icon {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.amp-view .gmr-socialicon-share li a,
+.amp-view .single-social-icon li a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 14px;
+}
+
+.amp-view .gmr-socialicon-share .facebook a { background: #3b5998; }
+.amp-view .gmr-socialicon-share .twitter a { background: #000; }
+.amp-view .gmr-socialicon-share .telegram a { background: #29a9eb; }
+.amp-view .gmr-socialicon-share .whatsapp a { background: #25d366; }
+
+.amp-view .gmr-attachment-img {
+  margin: 0;
+}
+
+.amp-view .gmr-attachment-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.amp-view .gmr-attachment-img figcaption {
+  padding: 8px 15px;
+  font-size: 12px;
+  color: #999;
+  text-align: right;
+}
+
+.amp-view .entry-content-single {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #323233;
+}
+
+.amp-view .entry-content-single p {
+  margin: 0 0 16px;
+}
+
+.amp-view .entry-content-single img {
+  max-width: 100%;
+  height: auto;
+}
+
+.amp-view .entry-footer .gmr-cf-metacontent {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 15px 0;
+  padding: 12px;
+  background: #f6f7f8;
+  font-size: 12px;
+  color: #666;
+}
+
+.amp-view .wrap-social-single {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+}
+
+.amp-view .wrap-social-single .social-text {
+  font-size: 12px;
+  color: #999;
+  text-transform: uppercase;
+}
+
+.amp-view .post-navigation {
+  margin: 15px 0 0;
+  font-size: 13px;
+}
+
+.amp-view .post-navigation .nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.amp-view .post-navigation span {
+  display: block;
+  font-size: 11px;
+  color: #999;
+  text-transform: uppercase;
+}
+
+.amp-view .gmr-list-related ul,
+.amp-view .gmr-gallery-related ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.amp-view .gmr-list-related li {
+  padding: 8px 0;
+  border-bottom: 1px dotted #ddd;
+}
+
+.amp-view .gmr-gallery-related ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.amp-view .gmr-gallery-related ul li {
+  flex: 1 1 calc(50% - 7px);
+  width: auto;
+  max-width: calc(50% - 7px);
+  margin: 0;
+  padding: 0;
+}
+
+.amp-view .gmr-gallery-related img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 300 / 178;
+  object-fit: cover;
+}
+
+.amp-view .widget-title span {
+  border-bottom: 4px solid var(--accent);
+  padding-bottom: 6px;
+}
+
+.amp-view .gmr-ontop {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+}
+
+.amp-view .site-footer {
+  border-top: 1px solid #eee;
+  padding: 20px 0;
+  text-align: center;
+  font-size: 12px;
+  color: #888;
+}
+
+.amp-view .site-footer .footer-content {
+  margin-bottom: 10px;
+}
+
+.amp-view #copyright-menu {
+  display: inline-flex;
+  gap: 12px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------------- header mobile (<=900px) ---------------- */
+
+@media (max-width: 900px) {
+  .gmr-topnavwrap .list-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .gmr-topnavwrap .gmr-menu-mobile-wrap {
+    display: block !important;
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .gmr-topnavwrap .gmr-menu-mobile-wrap .gmr-logo img {
+    max-height: 40px;
+    width: auto;
+    margin: 0 auto;
+  }
+
+  .gmr-topnavwrap .gmr-table-search {
+    flex: 0 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gmr-topnavwrap .gmr-search-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+    line-height: 1;
+  }
+
+  .gmr-topnavwrap .gmr-search-btn a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    color: #666;
+    border-radius: 50%;
+  }
+
+  .gmr-topnavwrap .gmr-search-btn a svg {
+    top: 0;
+    font-size: 20px;
+  }
+
+  .gmr-headwrapper {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* ---------------- tata letak tabel & tombol ---------------- */
+
+.view-more-button {
+  display: inline-block;
+  padding: 9px 20px;
+  border: 0;
+  background: var(--brand);
+  color: #fff;
+  font-size: 13px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.view-more-button:hover {
+  background: var(--hover);
+  color: #fff;
+}
+
+.infinite-scroll-error {
+  margin: 10px 15px 0;
+  font-size: 12px;
+  color: #999;
+}
+
+.inf-pagination {
+  margin: 15px 0;
+  text-align: center;
+}
+
+.inf-pagination .page-numbers {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inf-pagination .page-numbers a,
+.inf-pagination .page-numbers span {
+  display: inline-block;
+  min-width: 32px;
+  padding: 7px 10px;
+  border: 1px solid #ddd;
+  background: #fff;
+  font-size: 13px;
+  text-align: center;
+}
+
+.inf-pagination .page-numbers .current {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: #fff;
+}
+
+/* ---------------- widget slider kategori (bawah beranda) ---------------- */
+
+.gmr-widget-slider-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.gmr-widget-slider-item {
+  min-width: 0;
+}
+
+.gmr-widget-slider-item .other-content-thumbnail {
+  margin-bottom: 6px;
+}
+
+.gmr-widget-slider-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gmr-widget-slider-title {
+  display: block;
+  font-family: 'Quicksand', 'Helvetica', Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #000;
+}
+
+.gmr-widget-slider-title:hover {
+  color: var(--hover);
+}
+
+@media (max-width: 600px) {
+  .gmr-widget-slider-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------------- judul artikel di layar kecil ----------------
+   Mengikuti ukuran tema asli gemedianews.com: 20px/24px di bawah 767px,
+   karena basis 32px terasa terlalu besar di layar ponsel. */
+
+@media (max-width: 767px) {
+  .amp-view .entry-header h1.entry-title {
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  /* Baris penulis dan tombol bagikan ditumpuk agar tidak berdesakan. */
+  .amp-view .gmr-aftertitle-wrap {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .amp-view .gmr-metacontent-single {
+    flex: 1 1 100%;
+  }
+
+  .amp-view .gmr-aftertitle-wrap .gmr-socialicon-share {
+    margin-left: auto;
+  }
+}
+
+/* ---------------- tombol salin tautan artikel ---------------- */
+
+.gmr-share-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 10px;
+  padding: 5px 12px;
+  border: 1px solid #d7dde5;
+  border-radius: 999px;
+  background: #fff;
+  color: #444;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.gmr-share-copy:hover {
+  background: #f2f5f9;
+  border-color: #c3ccd8;
+  color: #111;
+}
+
+.gmr-share-copy.is-copied {
+  background: #e8f6ee;
+  border-color: #a9dfbf;
+  color: #1e8449;
+}
+
+.amp-view .gmr-aftertitle-wrap {
+  align-items: center;
+}
